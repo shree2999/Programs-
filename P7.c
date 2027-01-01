@@ -2,32 +2,23 @@
 
 int main()
 {
-    FILE *fp;
-    double num, sum = 0.0, min, max;
+    FILE *fp = fopen("numbers.txt", "r");
+    float num, sum = 0, min, max;
     int count = 0;
-
-    fp = fopen("numbers.txt", "r");
 
     if (fp == NULL)
     {
-        printf("Error: Unable to open numbers.txt\n");
+        printf("File not found");
         return 1;
     }
 
-    while (fscanf(fp, "%lf", &num) == 1)
+    while (fscanf(fp, "%f", &num) == 1)
     {
         if (count == 0)
-        {
             min = max = num;
-        }
-        else
-        {
-            if (num < min)
-                min = num;
 
-            if (num > max)
-                max = num;
-        }
+        if (num < min) min = num;
+        if (num > max) max = num;
 
         sum += num;
         count++;
@@ -36,15 +27,10 @@ int main()
     fclose(fp);
 
     if (count == 0)
-    {
-        printf("No numbers found in the file.\n");
-    }
+        printf("No numbers found");
     else
-    {
-        printf("Sum = %.2lf\n", sum);
-        printf("Minimum = %.2lf\n", min);
-        printf("Maximum = %.2lf\n", max);
-    }
+        printf("Sum = %.2f\nMin = %.2f\nMax = %.2f",
+               sum, min, max);
 
     return 0;
 }
